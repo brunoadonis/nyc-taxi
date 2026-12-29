@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC Taxi • Painel de viagens</title><link rel="icon" href="./taxi.svg"><link rel="stylesheet" href="./estilo.css">
+<meta name="description" content="Explore viagens em Nova York por serviço, distrito e zona de embarque com dados da NYC TLC.">
+<!--PUBLICO-->
+<script defer src="./app.js"></script></head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><img src="./taxi.svg" alt="">NYC<span>Taxi</span></div>
+ <nav><button class="on" id="visao"><i data-i="grid"></i>Visão geral</button><button id="zonas"><i data-i="pin"></i>Zonas de embarque</button></nav>
+ <div class="fresh"><span></span><small id="data">Consultando a Gold</small><button id="refresh" title="Atualizar dados" aria-label="Atualizar dados"><i data-i="refresh"></i></button></div>
+</div></header>
+<main class="wrap">
+ <div class="intro"><div><h1>Visão geral</h1><p id="subtitle">Viagens de táxi e transporte por aplicativo em Nova York</p></div>
+ <button class="download" id="export" disabled><i data-i="download"></i>Exportar CSV</button></div>
+ <div class="filters">
+ <div class="period"><i data-i="calendar"></i><select aria-label="Mês inicial" id="inicio"></select><span>até</span><select aria-label="Mês final" id="fim"></select></div>
+ <label><i data-i="car"></i><select id="tipo" aria-label="Serviço"><option value="">Todos os serviços</option><option value="yellow">Yellow Taxi</option><option value="green">Green Taxi</option><option value="fhv">FHV</option><option value="fhvhv">FHVHV</option></select></label>
+ <label><i data-i="pin"></i><select aria-label="Distrito" id="distrito"></select></label>
+ <button id="reset"><i data-i="reset"></i>Limpar filtros</button>
+ </div>
+ <div role="status" id="status">Carregando indicadores…</div>
+ <div id="result" hidden>
+ <section id="cards"></section>
+ <section id="overview">
+ <div class="charts">
+ <article class="trend"><div class="title"><h2>Evolução mensal</h2><select aria-label="Métrica do gráfico" id="metrica"><option value="viagens">Viagens</option><option value="minutos">Duração média</option><option value="km">Distância média</option><option value="ticket">Ticket dos táxis</option></select></div>
+ <div id="legend"></div><div id="line"></div></article>
+ <article><h2>Viagens por serviço</h2><div id="donut"></div></article>
+ </div>
+ <div class="charts lower">
+ <article><div class="title"><h2>Principais zonas de embarque</h2><button class="more" id="all">Ver todas <i data-i="arrow"></i></button></div><div id="rank"></div></article>
+ <article><div class="title"><h2>Viagens por dia da semana</h2></div><div id="week"></div></article>
+ </div>
+ <article class="finance"><h2>Valores registrados</h2><div id="money"></div><p>O total de Yellow e Green inclui componentes diferentes da tarifa-base de FHVHV. Os dois valores não são somados.</p></article>
+ </section>
+ <section id="detail" hidden><article><div class="title"><h2 id="totalZones"></h2><input id="search" type="search" placeholder="Buscar zona ou distrito" aria-label="Buscar zona ou distrito"></div><div class="scroll"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table></div></article></section>
+ <footer><div>Fonte: <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener">NYC Taxi & Limousine Commission</a></div><div id="range"></div></footer>
+ </div>
+</main><div id="tip" hidden></div>
+</body></html>

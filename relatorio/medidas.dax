@@ -1,0 +1,27 @@
+// Crie cada medida separadamente em fViagens.
+Total de viagens = SUM(fViagens[viagens])
+
+Duração média (min) =
+DIVIDE(SUM(fViagens[duracaoSeg]), 60 * [Total de viagens])
+
+Distância média (km) =
+DIVIDE(
+    SUM(fViagens[distKm]),
+    SUM(fViagens[comDist])
+)
+
+Total táxis (USD) = SUM(fViagens[taxiUsd])
+
+Ticket médio táxis (USD) =
+DIVIDE([Total táxis (USD)], SUM(fViagens[comTotal]))
+
+Tarifa-base FHVHV (USD) = SUM(fViagens[baseAppUsd])
+
+Gorjetas registradas (USD) = SUM(fViagens[gorjetaUsd])
+
+Viagens ano anterior =
+CALCULATE([Total de viagens], SAMEPERIODLASTYEAR(dData[data]))
+
+Variação anual (%) =
+DIVIDE([Total de viagens] - [Viagens ano anterior], [Viagens ano anterior])
+
