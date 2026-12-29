@@ -19,11 +19,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v6
-      - name: Preparar arquivos públicos
+      - name: Preparar arquivos pÃºblicos
         run: |
           mkdir site
           cp painel/{app.js,estilo.css,taxi.svg,publico.js,dados.bin} site/
-          sed 's|<!--PUBLICO-->|<script defer src="./publico.js"></script>|' painel/index.html > site/index.html
+          sed -e "s|<html |<html data-versao=\"$GITHUB_SHA\" |" -e 's|<!--PUBLICO-->|<script defer src="./publico.js"></script>|' -e "s|publico.js|publico.js?v=$GITHUB_SHA|"  painel/index.html > site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

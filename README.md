@@ -6,6 +6,8 @@ O modelo diário permite comparar volume, duração, distância e valores por se
 
 ## [Abrir o dashboard interativo ↗](https://brunoadonis.github.io/nyc-taxi/)
 
+**1.145.970.796 viagens** de janeiro de 2023 a setembro de 2026, em 45 meses com as quatro modalidades.
+
 Explore a demanda por serviço, compare meses com o ano anterior e consulte as
 zonas de embarque. Os filtros e a exportação em CSV funcionam no navegador,
 sem login. A página exibe o intervalo coberto e a data da publicação dos dados.

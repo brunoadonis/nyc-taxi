@@ -1,7 +1,7 @@
 // Cópia estática da Gold. A página pública não depende do servidor Python.
 let snapshot
 async function abrirBase(){
-  const r=await fetch('./dados.bin',{cache:'no-cache'})
+  const r=await fetch('./dados.bin?v='+document.documentElement.dataset.versao,{cache:'no-cache'})
   if(!r.ok)throw Error('Não foi possível carregar a base publicada.')
   const bytes=new Uint8Array(await r.arrayBuffer())
   const stream=new Blob([bytes]).stream()
