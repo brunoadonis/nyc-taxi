@@ -12,23 +12,27 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  publicar:
+  preparar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Preparar arquivos públicos
         run: |
           mkdir site
           cp painel/{app.js,estilo.css,taxi.svg,publico.js,dados.bin} site/
           sed 's|<!--PUBLICO-->|<script defer src="./publico.js"></script>|' painel/index.html > site/index.html
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
         id: deploy
